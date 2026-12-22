@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forma, a rebranding agency</title>
+<meta name="claude:search" content="Website for Forma, a rebranding agency. Scrolling tears, melts and shatters a dull brand into bold new ones with 2.5D lettering. Visitors type their business name and book a call.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+body{margin:0;background:#cfccc2;font:14px Unbounded,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#sp{height:600vh}
+.ui{position:fixed;left:50%;translate:-50% 0;bottom:calc(9vh + env(safe-area-inset-bottom,0px));width:min(86%,420px);text-align:center;display:none;z-index:2}
+input{box-sizing:border-box;width:100%;padding:18px;border-radius:50px;border:3px solid #111;font:900 18px Unbounded,sans-serif;text-align:center}
+a{display:block;margin:8px;padding:17px;border-radius:50px;background:#111;color:#fff;text-decoration:none;border:2px solid #111}
+a+a{background:#fff;color:#111}
+</style></head><body>
+<canvas></canvas><div id="sp"></div>
+<div class="ui" id="u3"><input maxlength="14" placeholder="Your brand name" aria-label="Your brand name"></div>
+<div class="ui" id="u4"><a href="mailto:hello@forma.example?subject=Book%20a%20call">Book a call</a><a href="https://wa.me/910000000000">WhatsApp us</a></div>
+<script>
+const cv=document.querySelector('canvas'),gl=cv.getContext('webgl'),inp=document.querySelector('input'),u3=document.getElementById('u3'),u4=document.getElementById('u4');
+const sc=[
+ {w:['your brand','is','invisible.'],s:'scroll, if you dare',bg:'#cfccc2',ink:'#55534c',f:'400 Times New Roman,serif'},
+ {w:['SO WE','CUT IT','OPEN.'],s:'keep going',bg:'#ff2a1f',ink:'#fff4e0'},
+ {w:['STITCH','A NEW','SKIN.'],s:'story · identity · signs · web',bg:'#2318e8',ink:'#d6ff3f'},
+ {w:['NOW','WEAR','IT.'],s:'type your name below',bg:'#ffd400',ink:'#111111'},
+ {w:['FORMA'],s:'We do rebranding. At its best.',bg:'#ffffff',ink:'#ff2a1f'}];
+let W,H,D,tex=[],p=0,vel=0,mx=0,my=0,tx=0,ty=0,hit=0,hx=.5,hy=.5;
+if(!gl){document.body.innerHTML='<div style="padding:30px"><h1>FORMA</h1><p>We do rebranding. At its best.</p><a href="mailto:hello@forma.example">Book a call</a></div>'}else{
+const sh=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+gl.attachShader(P,sh(35633,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x+1.,1.-a.y)*.5;gl_Position=vec4(a,0,1);}'));
+gl.attachShader(P,sh(35632,`precision highp float;varying vec2 v;
+uniform sampler2D A,B;uniform vec3 a1,a2,b1,b2,H;uniform vec2 M,R;uniform float t,T,V,K;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+vec3 sce(sampler2D s,vec2 u,vec3 bg,vec3 ink){
+ if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)return bg*.35;
+ vec2 q=u+M*.03;
+ float band=step(.5,fract((q.x+q.y*.5)*7.+T*.08));
+ vec3 c=mix(bg,ink,band*.05);
+ for(int i=0;i<4;i++){float f=float(i);vec2 o=vec2(h(vec2(f,1.)),fract(h(vec2(f,2.))-T*.03*(f+1.)))+M*.05*f;float d=length((u-o)*vec2(R.x/R.y,1));float r=.05+.02*f;c=mix(c,ink,smoothstep(.006,0.,abs(d-r))*.45);}
+ for(int i=8;i>0;i--){float f=float(i);float a=texture2D(s,u-M*.012-vec2(.0022,.0016)*f+M*.003*f).a;c=mix(c,ink*.4+bg*.12,a);}
+ float sp=V*.02;
+ vec3 al=vec3(texture2D(s,u-M*.012+vec2(sp,0)).a,texture2D(s,u-M*.012).a,texture2D(s,u-M*.012-vec2(sp,0)).a);
+ return mix(c,ink,al);}
+void main(){
+ vec2 u=v;
+ float d=length((u-H.xy)*vec2(R.x/R.y,1));
+ u+=normalize(u-H.xy+1e-4)*sin(d*50.-T*14.)*.018*H.z*smoothstep(.45,0.,d);
+ u.x+=sin(u.y*9.+T*2.)*V*.025;
+ vec3 c;
+ if(t<.001)c=sce(A,u,a1,a2);
+ else if(K<.5){
+  float seam=.5+(n(vec2(u.y*14.,3.))-.5)*.14+(n(vec2(u.y*70.,9.))-.5)*.03;
+  float s=sign(u.x-seam),g=t*t*.75;
+  vec2 q=u-vec2(s*g,0);q.y+=s*g*.12*(u.x-.5);
+  float sm=.5+(n(vec2(q.y*14.,3.))-.5)*.14+(n(vec2(q.y*70.,9.))-.5)*.03;
+  if((q.x-sm)*s>0.&&q.x>0.&&q.x<1.){c=sce(A,q,a1,a2);c=mix(c,vec3(1),smoothstep(.025,0.,abs(q.x-sm))*min(t*8.,1.));}
+  else c=sce(B,(u-.5)*(1.25-.25*t)+.5,b1,b2)*(.45+.55*t);
+ }else if(K<1.5){
+  float m=n(vec2(u.x*6.,T*.2))*.6+n(vec2(u.x*23.,1.))*.4;
+  float y=u.y-t*t*(1.+m*1.8);
+  if(y>0.)c=sce(A,vec2(u.x+sin(y*20.)*t*.03,y),a1,a2);else c=sce(B,u,b1,b2);
+ }else if(K<2.5){
+  vec2 g=vec2(7,13),i=floor(u*g),f=fract(u*g)-.5;
+  float l=clamp(t*2.-(i.x/g.x+i.y/g.y)*.5,0.,1.),w=abs(cos(l*3.14159));
+  f.x/=max(w,.02);
+  vec2 q=(i+f+.5)/g;
+  if(abs(f.x)>.5)c=vec3(.04);else{c=l<.5?sce(A,q,a1,a2):sce(B,q,b1,b2);c*=.4+.6*w;}
+ }else{
+  float m=n(u*5.)*.7+n(u*17.)*.3;
+  float r=length((u-.5)*vec2(R.x/R.y,1))+m*.5;
+  float e=t*1.9-r;
+  c=e>0.?sce(B,u,b1,b2):sce(A,(u-.5)*(1.-t*.4)+.5,a1,a2);
+  c=mix(c,a2,smoothstep(.05,0.,abs(e)));
+ }
+ c+=(h(v*R+T)-.5)*.05;
+ gl_FragColor=vec4(c,1);}`));
+gl.linkProgram(P);gl.useProgram(P);
+gl.bindBuffer(34962,gl.createBuffer());gl.bufferData(34962,new Float32Array([-1,-1,3,-1,-1,3]),35044);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,5126,false,0,0);
+const U=n=>gl.getUniformLocation(P,n),rgb=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)/255);
+gl.uniform1i(U('A'),0);gl.uniform1i(U('B'),1);
+const c=document.createElement('canvas'),x=c.getContext('2d');
+function make(i){
+ const s=sc[i],fam=s.f?s.f.slice(4):'Unbounded,sans-serif',wt=s.f?400:900;
+ c.width=W*D;c.height=H*D;x.scale(D,D);x.textAlign='center';x.textBaseline='middle';x.fillStyle='#000';
+ let words=s.w;if(i===3&&inp.value.trim())words=['NOW','WEAR',inp.value.trim().toUpperCase()];
+ const fit=(t,max,w)=>{x.font=`${wt} ${max}px ${fam}`;const z=Math.min(max,max*w/x.measureText(t).width);x.font=`${wt} ${z}px ${fam}`;return z};
+ const max=Math.min(W*.3,H*.16,190),top=H*.42-(words.length-1)*max*.55;
+ words.forEach((w,j)=>{fit(w,max,W*.86);x.fillText(w,W/2,top+j*max*1.1)});
+ fit(s.s,16,W*.84);x.fillText(s.s,W/2,H*.73);
+ if(!tex[i]){tex[i]=gl.createTexture();gl.bindTexture(3553,tex[i]);[[10241,9729],[10242,33071],[10243,33071]].forEach(a=>gl.texParameteri(3553,...a))}
+ gl.bindTexture(3553,tex[i]);gl.texImage2D(3553,0,6408,6408,5121,c);
+}
+const build=()=>sc.forEach((s,i)=>make(i));
+function size(){D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;gl.viewport(0,0,cv.width,cv.height);build()}
+addEventListener('resize',size);size();
+document.fonts.load('900 40px Unbounded').then(build);
+inp.oninput=()=>make(3);
+addEventListener('pointermove',e=>{tx=e.clientX/W-.5;ty=e.clientY/H-.5});
+addEventListener('pointerdown',e=>{hx=e.clientX/W;hy=e.clientY/H;hit=1});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function frame(now){
+ const goal=scrollY/Math.max(document.documentElement.scrollHeight-H,1)*4,old=p;
+ p+=(goal-p)*.12;vel+=(Math.min(Math.abs(p-old)*14,1)-vel)*.15;
+ const T=(now||0)/1000;
+ mx+=(tx+(calm?0:Math.sin(T*.7)*.25)-mx)*.05;my+=(ty+(calm?0:Math.cos(T*.9)*.18)-my)*.05;hit*=.96;
+ const i=Math.min(Math.floor(p),3),f=p-i,t=Math.min(Math.max((f-.18)/.68,0),1),j=i+1;
+ gl.activeTexture(33984);gl.bindTexture(3553,tex[i]);gl.activeTexture(33985);gl.bindTexture(3553,tex[j]);
+ gl.uniform3fv(U('a1'),rgb(sc[i].bg));gl.uniform3fv(U('a2'),rgb(sc[i].ink));gl.uniform3fv(U('b1'),rgb(sc[j].bg));gl.uniform3fv(U('b2'),rgb(sc[j].ink));
+ gl.uniform2f(U('M'),mx,my);gl.uniform2f(U('R'),cv.width,cv.height);gl.uniform3f(U('H'),hx,hy,calm?0:hit);
+ gl.uniform1f(U('t'),t);gl.uniform1f(U('T'),T);gl.uniform1f(U('V'),calm?0:vel);gl.uniform1f(U('K'),i);
+ gl.activeTexture(33984);gl.drawArrays(4,0,3);
+ u3.style.display=Math.abs(p-3)<.2?'block':'none';u4.style.display=p>3.8?'block':'none';
+ requestAnimationFrame(frame)})();
+}
+</script></body></html>
